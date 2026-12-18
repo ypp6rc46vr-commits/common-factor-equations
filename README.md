@@ -5,6 +5,10 @@ Jiming Zhang · 19 December 2026 · Research preprint, not peer reviewed
 
 [English PDF](papers/common-factors/en/main.pdf) · [LaTeX](papers/common-factors/en/main.tex) · [Proof index](LEAN.md) · [Lean source](lean/) · [ZIP](lean-source.zip)
 
+[中文译稿 PDF](papers/common-factors/zh/main.pdf) · [中文 LaTeX 源码](papers/common-factors/zh/main.tex)
+
+中文译稿与英文预印本使用相同的定理和公式编号。这里的判定问题是：给定次数门槛 $k$，是否存在次数至少为 $k$ 的公因子？两版的 Lean 核验范围相同，均未经过外部同行评审。
+
 When polynomial coefficients depend on parameters, roots can merge and entire polynomials can become zero. A test designed after inspecting the roots at one parameter value may fail at another. How few equations in the original coefficients are needed to test for a common factor, **without first splitting the family into cases**?
 
 ## Results
@@ -23,7 +27,9 @@ These are counts of equations defining a zero set, without auxiliary unknowns. T
 
 ## Reproduction
 
-Compile the standalone English source three times with pdfLaTeX in its directory. The [verification notes](LEAN.md) distinguish the seven checked declarations from the paper proofs. To check the files and build the Lean portion using elan:
+Compile the standalone English source three times with pdfLaTeX in its directory. For the Chinese translation, run `xelatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex` three times in `papers/common-factors/zh` (tested with TeX Live 2024, ctex, Fandol and TeX Gyre Termes including the math font).
+
+The [verification notes](LEAN.md) distinguish the seven checked declarations from the paper proofs. To check the files and build the Lean portion using elan:
 
 ```sh
 shasum -a 256 -c SHA256SUMS

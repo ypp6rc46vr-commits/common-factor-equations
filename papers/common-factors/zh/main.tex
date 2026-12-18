@@ -1,0 +1,405 @@
+\PassOptionsToPackage{no-math}{fontspec}\documentclass[UTF8,11pt,a4paper,scheme=plain,fontset=none]{ctexart}
+\setmainfont[BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,BoldItalicFont=texgyretermes-bolditalic.otf]{texgyretermes-regular.otf}\setCJKmainfont[Script={},BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}\setCJKsansfont[Script={},BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+\usepackage[margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,needspace}\usepackage{unicode-math}\setmathfont{texgyretermes-math.otf}\ctexset{section/format=\large\sffamily\bfseries,subsection/format=\normalsize\sffamily\bfseries}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={根合并时判定公因子次数所需的最少方程数},pdfauthor={Jiming Zhang}}\renewcommand{\abstractname}{摘\quad 要}\renewcommand{\refname}{参考文献}\renewcommand{\proofname}{证明}
+\newcommand{\gd}{\deg\gcd}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\hd}[1]{\par\Needspace{3\baselineskip}\smallskip\noindent\textbf{#1}\quad}\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem*{selection}{选择引理}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1pt plus 1pt}\setlength{\parindent}{2em}\linespread{1.20}
+\raggedbottom
+\title{\bfseries\Large 根合并时判定公因子次数所需的最少方程数}
+\author{Jiming Zhang}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+固定 $1\le k,s\le d$。已知一个 $d$ 次首一多项式至多有 $s$ 个不同的根。要判定它与另外 $m$ 个多项式是否有次数至少为 $k$ 的公因子，需要多少个以这些多项式的系数为变元的多项式方程？当行长为 $b_1\le\cdots\le b_m\le d$ 时，最少方程数为
+$\min(k,b_m)+\sum_{i<m}\min(b_i,k+s-1)$。
+固定任一恰有 $s$ 个不同根的首一多项式，都至少需要这么多方程。在任意特征的代数闭域上，同一组整系数方程即使在根合并时也能达到这一界。我们从交偏序集中的一个闭链得到下界，再按整数权对局部行列式分组，构造所需方程。对于公共根判定，我们还确定了分行齐次性的确切代价。当 $k=1$ 时，我们给出一个两行的多项式族。它在不加限制时需要三个方程，若在给出各行之前就固定方向，则需要 $s+1$ 个标量结式检验。
+\end{abstract}
+
+\section{多项式族中的公因子}\label{sec:intro}
+设若干超曲面依赖于参数。它们在一条仿射直线上的交何时具有至少为二的长度？在至少一个超曲面方程限制到该直线后为非零多项式的坐标片上，限制所得的理想在仿射坐标 $X$ 的多项式环中由最大公因式生成。交的长度等于在每个公共零点处取各式消失阶的最小值，再对所有公共零点求和。一个二重点与两个互异且各自长度为一的点都给出长度二。仅看支撑会遗漏重数。例如，理想 $(X)$ 和 $(X^2)$ 有相同的零点集，长度却分别为一和二。
+
+我们研究其中一个多项式为首一多项式的坐标片。把其余每个多项式称为一行，称其系数位置的个数为行长。随着参数变化，首一多项式的根可以合并，其余任一多项式也可能特化为零。借助不同的根或在特定纤维上选取的基写出的方程，未必能写成原参数的方程。我们的目标是用尽可能少的系数方程描述所求轨迹，使同一组方程可以拉回到每个这样的族上。我们只计方程个数，不计次数或求值代价。
+
+设 $K$ 为任意特征的代数闭域。固定 $d,m\ge1$、$1\le k,s\le d$ 和 $1\le b_1\le\cdots\le b_m\le d$。令
+\[
+ G=X^d+\sum_{j<d}g_jX^j,\qquad F_i=\sum_{j<b_i}f_{ij}X^j,\qquad
+ \delta=\gd(G,F_1,\ldots,F_m),
+\]
+其中求和均从零开始。所有系数均可自由取值，允许出现零行。我们考察以这些系数为变元、定义在 $K$ 上且不含辅助未知量的一组多项式，要求它们同时为零当且仅当 $\delta\ge k$，并计算所需的多项式个数。关于 $G$ 的不同根个数的上界是已知条件，检验这一条件所需的方程不计在内。
+
+\begin{theorem}\label{th:uniform} 记 $N=\min(d,k+s-1)$。最少方程数为
+\[
+ \boxed{Q=\min(k,b_m)+\sum_{i<m}\min(b_i,N).}
+\]
+这一结论在 $G$ 至多有 $s$ 个不同根的轨迹上成立，在恰有 $s$ 个不同根的轨迹上也成立。固定任一 $G$，只要它恰有 $s$ 个不同根，结论在相应纤维上仍然成立。同一组定义在 $\Z$ 上的方程在任意特征下都适用于至多有 $s$ 个不同根的整个轨迹。\end{theorem}
+
+还可以要求方程与各行独立的尺度变换相容。若对每一行，方程中所有单项式关于该行的次数都相同，则称该方程具有分行齐次性。次数向量可随方程而变。向量中次数为零的行不出现在相应方程中。
+
+\begin{theorem}\label{th:support} 设 $k=1$。要求每个方程分别关于各行的系数齐次，允许次数为零，对 $G$ 不作齐次性要求。对 $\varnothing\ne S\subseteq [m]$，记 $a=|S|$、$t_i=\min(s,b_i)$ 和 $t_S=\min_{i\in S}t_i$。在上述三种情形中，最少方程数均为
+\[
+ \boxed{M=\sum_{\substack{\varnothing\ne S\subseteq[m]\\ |S|\le t_S}}
+       \bigl[1+(|S|-1)(t_S-|S|)\bigr].}
+\]
+同样，一组整系数方程即可达到这一界。若只要求把所有行的系数合在一起时齐次，则只需 $Q$ 个方程。不等式 $M>Q$ 成立当且仅当至少有三个指标满足 $t_i\ge2$。\end{theorem}
+
+\hd{量词} 下界允许在 $K$ 中任取系数。对于固定的 $G$，若其不同根个数为 $s'<s$，则在公式中将 $s$ 换成 $s'$。在满足已知条件的整个集合上，必须在获知 $G$ 或各行之前选定方程。两个计数均按集合论意义定义。
+
+\hd{贯穿全文的例子}
+取一个五次多项式，门槛为二，行长为 $(3,5,5)$。若该多项式有三个不同的根，答案为 $2+3+4=9$。有两个不同根时，答案降至八，只有一个根时则降至六。能否不先把整个族分成这三种情形，就用九个方程完成判定？定理~\ref{th:uniform} 给出了这样一组方程。第~\ref{sec:samples} 节表明，即使是在有三个不同根的固定纤维上，若每次只检验预先指定的标量线性组合的一个主子结式系数，也至少需要十个方程。
+
+分行齐次性是另一种限制。仍取相同的行长和三个不同根，现改问是否有公共根，不加限制时答案为七。三个单元素支撑各需一个方程，三个二元素支撑各需两个方程，三元素支撑需一个方程，共计十个。额外的代价来自必须区分哪些行恒为零。
+
+\subsection{相关工作与特化的困难}
+
+Ho \cite[第~4--6 页]{ho} 给出了一个已能处理根合并的秩判据，并将其归于 Kaki\'e \cite{kak}。将每一行替换为 $G+F_i$，并保留 $G$。此时所有多项式均为 $d$ 次首一多项式，最大公因式不变。记 $r=d-k+1$。在 Ho \cite[式~(4) 和定理 4]{ho} 的判据中取指标 $k-1$，所得条件为一个 $(m+1)r$ 行、$d+r$ 列的矩阵的秩小于 $2r$。因此，其全部 $2r$ 阶子式已给出统一的整系数检验，其中也包括有零行的情形。文献 \cite{ho} 定理 10 前的讨论在特化后选取线性无关的行，这种选择无法给出一个固定的方程。另见文献 \cite[定理 23]{hy2} 中的参数最大公因式分层。对于 $n>1$ 个次数同为 $d>1$ 的一般二元型，Conner 等 \cite[作者稿定理 4 和注 13]{conner} 用一系列矩阵的子式给出了公共根理想的生成元。我们求的是在指定的首一多项式轨迹上定义目标集合所需的最少方程数。
+
+对于次数为 $d_1\ge\cdots\ge d_n$ 且满足 $d_1>d_3$ 的二元齐次型，Do\u{g}an、Tsigaridas 和 Zafeirakopoulos \cite[式~(1.4)]{dtz} 转述了 Lyubeznik 的下界 $1+\sum_{i=3}^n(d_i+1)$ \cite{lyu}。该下界与 $Q$ 在数值上一致，其中取 $k=1$ 和 $s=d=d_1$，并将其余行长以 $d$ 为上限截断后排序。Yan \cite{yan} 也研究了最小结式系统。Katzman 和 Zhang \cite[例 4.2]{kz} 在涉及三个一般二次式的特征零局部上同调计算中引用了 Yan 的定理 3。我们尚未核实文献 \cite{lyu,yan} 中的完整陈述，故不作优先权主张。整个参数空间上的下界未必在固定首一多项式的切片上成立。下面的固定纤维论证对每个具有指定不同根个数的此类切片证明所需的下界。
+
+当 $k=1$ 且所有行都足够长，能在各个不同根处插值任意给定的值时，坐标子空间的一个已知计算给出了固定纤维上的精确答案 \cite[例 1.3]{kty}。对一般的 $k$，Ferrer 理想的对角和 \mbox{\cite[命题 3]{mor}} 给出固定纤维上适用于长行的检验。第~\ref{sec:merge} 节给出适应短行的修改。当不同根个数可能减少时，仍有困难。对于分处门槛两侧的两个输入，即使保留由某些求值与导数的乘积组成的完整向量而不作求和，所得向量也可能相同。
+
+我们的统一构造把各行分成由短行组成的前缀和一组候选末行，并在各个根块上局部计算移位列的行列式。Kontsevich 和 Soibelman 的交错乘积公式 \cite[定理 2]{ks} 中的跨块因子阻止相同的根落入不同的块。借鉴 Schmitt--Vogel 型约化 \cite[引理 2]{bar} 的思路，我们按权重对乘积分组。特化后，出现非零项的最小权重必须唯一确定这一非零项，即使在正特征下也如此。权重按设有上限的次数计入每个短行的贡献，并使选用优先末行的块更有利。这两部分贡献合在一起，恰使权重个数等于固定纤维上的下界。
+
+\section{每个固定纤维上的下界}
+固定 $G$，设它有 $s$ 个不同根。若 $b_m\le k$，则每一行都必须为零，因为任一非零行的次数都小于 $k$。由高度定理，所需方程数至少等于系数个数。取各坐标即达到此界。在此情形下，若 $k=1$，这些坐标也给出 $M=m$。下面证明定理~1 时可设 $b_m>k$。
+
+\hd{子空间配置的已知结果} 对有限个线性子空间的并，取其不可约分支的所有非空子族的交，按包含关系排序。设 $L$ 是其中一个余维为 $c$ 的交。若严格上区间的序复形在 $K$ 上的第 $j$ 次约化同调非零，则至少需要 $c-j-1$ 个方程。事实上，由文献 \cite[推论 1.3]{am}，以该并为支撑的相应次数局部上同调的一个过滤商中，含有一份以 $L$ 为支撑的非零最高次局部上同调。经线性换元将其化为坐标子空间的情形，即知该模非零。由于局部上同调只依赖于根理想，定义方程的 \v{C}ech 复形给出上同调次数的上界，即方程个数。这里最后一步用到了零点定理，即在 $K$ 上零点集相同蕴含根理想相同。空复形在次数 $-1$ 处有贡献。
+
+\hd{切片} 记 $B_*=\min(b_m,N)$、$b_i'=\min(b_i,B_*)$、$D=\sum_i b_i'$。将各行超出截断范围的高次系数置零。此时
+\[
+ Q=D-B_*+k .
+\]
+若 $B_*=k$，切片上的解只有原点。否则，以 $e_r$ 表示不同根 $r$ 的重数，记 $a_r=\min(k,e_r)$。我们有 $\sum_r a_r\ge N$。因为若某一重数达到 $k$，则其余每个根至少贡献一，否则总和为 $d$。
+
+对整数向量 $0\le u\le a$，记 $|u|=\sum_r u_r$，令 $L_u$ 为所有行均能被 $\prod_r(X-r)^{u_r}$ 整除所确定的子空间。目标集合为各 $L_u$ 之并，其中指标满足 $|u|=k$。取交对应于逐坐标取最大值。权重至少为 $B_*$ 时得到原点。权重小于 $B_*$ 时，最长行可以恰等于该因子，因而可借助最长行恢复这一因子。所以在权重严格小于 $B_*$ 时，包含关系与逐坐标的偏序相反，所列分支均不可删去。对每个 $u$，若 $k\le |u|\le B_*$，则把所有不超过它且权重为 $k$ 的向量逐坐标取最大值，便得到它本身。对每个坐标，都可以保留其全部取值，因为它至多为 $k$，再由其他坐标补足权重 $k$。
+
+\hd{最高维闭链} 因此原点是一个交。它的严格上区间与秩为 $k,\ldots,B_*-1$ 的各层所成的偏序集对偶，这些层取自链的直积 $[0,a]$。记 $h=B_*-k+1\le s$。取由 $h$ 个根组成的集合 $S$，再取向量 $y$，使其权重为 $k-1$，且 $0\le y\le a-\mathbf{1}_S$。这样的选择可行，因为可用的坐标总和至少为 $k-1$。各点
+\[
+ y+\mathbf{1}_T,\qquad \varnothing\ne T\subsetneq S,
+\]
+给出一个 $(h-1)$ 维单形边界的细分。其维数 $h-2=B_*-k-1$ 已达到整个序复形的最大维数。由于不存在维数再高一维的链，它的最高维约化闭链在任意域上都代表非零同调类。在子空间配置的下界中取 $c=D$，即得 $Q$。将任意候选检验限制到该切片上，就证明了三种情形下的必要性。
+
+\hd{已知精确答案的特例} 若 $k=1$ 且所有行长都至少为 $s$，则在 $s$ 个不同根上求值给出每行的一组独立坐标。目标集合是 $s$ 个坐标子空间的并，各子空间分别由互不相交的变量块定义，每块含 $m$ 个变量。在求值坐标下，该集合的理想就是文献 \cite[例 1.3]{kty} 中的交。按该文记号取 $q=s$ 和 $h_i=m$，故算术秩为 $sm-s+1=Q$。额外的核空间坐标可以置零或忽略。要求分行齐次性时，仍须区分行支撑。
+
+特化决定了比较的方向。任意一组统一方程都能限制到每个固定纤维上，即使其中一些方程在那里恒为零。若在各纤维上独立选取方程组，要由此得到统一上界，还须用 $G$ 的系数构造相应方程。
+
+\section{整数系数的方程组}
+设 $b_m>k$。预留 $B=F_m$。将此前各行分成前缀 $L_1,\ldots,L_t$ 和其余各行 $A_1,\ldots,A_p$。此构造允许在任意位置分割。为使方程数达到精确界，让前缀中的行满足 $b_i\le N$，其后的行满足 $b_i>N$，这里仅考虑 $i<m$。赋予 $B$ 零分，赋予 $A_j$ 得分 $\rho(A_j)=p+1-j$。记 $\rho(B)=0$。
+
+\hd{一个行列式} 设 $H$ 为次数为 $n$ 的首一多项式。给定附加行 $C$ 以及指标 $n=v_0\ge v_1\ge\cdots\ge v_t\ge q\ge0$，取行列式 $D_{v,q}(H;L,C)$，其各列由下列各式在模 $H$ 的升幂基下的坐标按所示次序排成。
+\[
+ (X^jL_i)_{1\le i\le t,\ 0\le j<v_{i-1}-v_i},\quad
+ (X^j C)_{0\le j<v_t-q},\quad 1,X,\ldots,X^{q-1}.
+\]
+空范围不贡献任何列。空行列式取值为 1。对次数如上所述的复系数输入，追加 $C$ 并赋予指标 $v_t-q$，再取主系数，即可由文献\cite[定理 27(2)]{hy} 中的 Barnett 行列式得到这些移位。指标为零的情形见该文注 28。Hong 和 Yang\cite[引理 15--16]{hy} 在引理 15 中处理了真实指标。引理 16 陈述了分次字典序下的障碍，其证明用到了前缀障碍。文献\cite[命题 30]{wy} 中的前缀基在 Newton 节点全取零时特化为幂基坐标。为涵盖零行和任意特征的情形，下面直接证明所需的结论。
+
+\hd{列判据} 行列式非零的必要条件是每个 $v_i$ 都不小于 $\gd(H,L_1,\ldots,L_i)$，且 $q$ 不小于追加 $C$ 后的最大公因子次数。若每个指标都取等号，则行列式非零。事实上，前 $n-v_i$ 列属于该前缀生成的理想，其维数等于 $n$ 减去相应的最大公因子次数。追加 $C$ 后同理论证仍成立。在真实指标处，相邻理想的每个商都是由新增行生成的循环 $K[X]$ 模。若该模的维数为 $l$，则其零化理想的首一生成元的次数正是该维数。用这个生成元作带余除法可知，前 $l$ 个移位构成一组基。最后 $q$ 个幂给出余下商空间的一组基。
+
+\hd{块} 取相互独立的不定元 $x_1,\ldots,x_d$，令 $G=\prod_{j=1}^d(X-x_j)$。即便各位置的取值后来重合，也保留其各自的编号。将指标划分为至多 $s$ 个以 $A_j$ 为标签的非空块，以及一个以 $B$ 为标签、允许为空的余块。标签可重复。即使两个多项式特化后相同，标签仍按行指标区分。只有 A 块计入上限 $s$。标签相同的块不计次序。以 $C_J$ 表示块 $J$ 的标签，记 $H_J=\prod_{j\in J}(X-x_j)$。在每个块上选取一组局部指标 $(v_J,q_J)$。只保留满足 $\alpha=\sum_J q_J<k$ 的选择，并令 $h_i=\sum_J v_{Ji}$。赋予乘积
+\[
+ \prod_{\{J,J'\}}\prod_{u\in J,\,v\in J'}(x_u-x_v)^2
+ \prod_J D_{v_J,q_J}(H_J;L,C_J)
+ \tag{1}
+\]
+如下整数权
+\[
+ W=ps+(p+1)\alpha-\sum_J\rho(C_J)+\sum_{i=1}^t\min(h_i,b_i).
+ \tag{2}
+\]
+在式 (1) 中，空余块上的行列式取 $1$。第一个乘积中每一对不同的块只出现一次。对每个权，将相应乘积求和，每种带标签的划分与指标选择只计一次。令所得各和等于零。置换各根只会置换求和项。由于除以首一多项式不会引入分母，利用 $\Z$ 上的对称多项式基本定理，可将每个和写成关于系数的多项式。此步骤在任何特化之前完成。空余块的所有指标均为零。若 $p=0$，则只有余块。若 $t=0$，则没有前缀指标，初始指标为块多项式的次数。
+
+具体而言，对称化之前的系数环为 $\Z[(f_{ij})]$。对每个权，将相应的和写成该环上关于初等对称多项式 $e_l(x)$ 的多项式，再代入 $e_l(x)=(-1)^l g_{d-l}$。所得方程不含根变量。构造过程中无需除以保持某一划分不变的置换个数。
+
+\hd{直接截断为何可能失效} 设两行 $A,B$ 的行长均为 $d>N$，试取一个模 $G$ 的行列式，以 $A$ 为前缀，以 $B$ 为末行，权取 $q+\min(v_1,N)$。令 $A=(-1)^d G/(X-x)$，其中 $x$ 是 $G$ 的一个根，并取 $B=1$。此时 $\delta=0$。每个非零项都满足 $v_1\ge d-1$。若 $0<q<k$，则 $v_1>q$，列 $1$ 出现两次。当 $q=0$ 时，取 $v_1=d-1,d$ 得到同一权下的两个行列式，其值分别为 $-1,1$。将次数为 $(d-1)$ 的列移过 $d-1$ 个幂，再计入其首项系数 $(-1)^d$，即得第一个行列式的符号。因此在任意特征下，这种直接截断都会使检测所需的非零项相消。
+
+\section{最小权为何唯一}
+式 (1) 中两块之间的差平方之积对应文献\cite[定理 2 和 \S2.5]{ks} 中的三环情形。迭代即可得到任意有序块列的核。我们直接对无序块计数。若在特化后再将有序求和的结果除以阶乘，这一步可能无法进行。
+
+\begin{selection}若 $\delta\ge k$，则每一项均为零。否则，在所有非零项中，恰有一项的权最小。\end{selection}
+
+\begin{proof}在一个非零项中，相等的根不可能分属不同的块。对每个不同的根 $r$，记其重数为 $e_r$，定义
+\[
+ \nu_r(C)=\min(e_r,\operatorname{ord}_r L_1,\ldots,\operatorname{ord}_r L_t,
+                  \operatorname{ord}_r C),\qquad \delta_r=\min_C\nu_r(C).
+\]
+这里 $C$ 取遍 $A_1,\ldots,A_p,B$。零多项式的消失阶取为无穷大。于是 $\sum_r\delta_r=\delta$。对每个非空块 $J$，用 $r\in J$ 表示相应的根出现在该块中，记 $n_J$ 为其中不同根的个数。列判据给出 $q_J\ge\sum_{r\in J}\nu_r(C_J)$ 和 $h_i\ge\gamma_i=\gd(G,L_1,\ldots,L_i)$。因此 $\alpha\ge\delta$。
+
+若 $\delta<k$，则对每个根分别极小化 $(p+1)\nu_r(C)-\rho(C)$。各得分是 $[0,p]$ 中互不相同的整数，因此唯一使其达到最小值的标签 $C_r^*$ 满足 $\nu_r(C_r^*)=\delta_r$，且在并列情形中得分最高。该标签所对应多项式本身的消失阶可以更高。即使 $\delta_r=e_r$，上述结论也成立。对每个选中 A 标签的根，将它的所有副本单独组成一块。将其余根合并为 B 余块，并取所有真实局部指标。这样得到的项符合要求且非零。
+
+对任一其他非零项，令 $J(r)$ 为包含 $r$ 的块。该项的权减去上述选定项的权，差为
+\[
+\begin{aligned}
+ &\sum_i\bigl(\min(h_i,b_i)-\min(\gamma_i,b_i)\bigr)\\
+ &+(p+1)\sum_J\Bigl(q_J-\sum_{r\in J}\nu_r(C_J)\Bigr)\\
+ &+\sum_r\Bigl((p+1)(\nu_r(C_{J(r)})-\delta_r)+\rho(C_r^*)-\rho(C_{J(r)})\Bigr)\\
+ &+\sum_{J\ne\varnothing}(n_J-1)\rho(C_J).
+\end{aligned}
+\]
+由列判据，前两行非负。由各根的标签选择，第三行非负。由于 A 块的得分为正，最后一行也非负。取等时，每个标签均已确定，每个正得分块只能含一个不同的根，且所有末指标均已确定。若某一前缀含有非零行，则由行长排序可知 $\gamma_i<b_i$。否则 $\gamma_i=d$。两种情况下，取等均迫使 $h_i=\gamma_i$，从而每个局部前缀界都取等号。余块也是唯一的。由此对任意特征均证得引理。 \end{proof}
+
+权的个数至多为 $k+p(k+s-1)+\sum_{i\le t}b_i$，因为 $0\le W\le ps+(p+1)(k-1)+\sum_{i\le t}b_i$。按指定位置分割时，$p=0$ 或 $N=k+s-1$，因此所得上界为 $Q$，定理 1 得证。事实上，每个正得分至多为 $p$，且至多有 $s$ 个块获得这样的得分，而所有前缀贡献均不超过相应的行长。当 $k=1$ 时，$\alpha=0$，末尾不再使用 $X$ 的幂作为列。此时每一项关于各行的总次数都是 $d$，因为各块的行列式合计有 $d$ 列，且每一列关于各行均为线性。
+\hd{九个方程} 取 $(d,k,s)=(5,2,3)$，行长为 $(3,5,5)$。令 $L=F_1,A=F_2,B=F_3$，则式 (2) 化为 $3+2\alpha-\#\{\text{A 块}\}+\min(h_1,3)$。取值范围为 $0$ 至 $8$，固定纤维下界为 $2+3+4=9$。若将此前各行全部纳入前缀，得到的上界为十。若一行也不纳入，上界同样为十。在特征零的情形下，取
+\[
+ G=X^3(X-1)(X-2),\qquad L=X(X-1),\quad A=X^2(X-1),\quad B=X .
+\]
+此时 $\delta=1$ 且 $\gamma_1=2$。根 $0,2$ 选择 A，根 1 选择 B。最小权为 5。差平方因子为 $64$，在 $0,2,1$ 处的三个局部行列式依次为 $1,2,1$，该权对应的和为 $128$。若改取 $L=A=B=X^2$，则公共根的集合不变，而 $\delta=2$，所有方程均为零。
+
+\section{标量采样的代价}\label{sec:samples}
+固定 $G$，使其恰有 $s$ 个不同的根。以 $P_j(C)$ 表示第 3 节中模 $G$、无前缀且末指标为 $0\le j<d$ 的行列式。若 $\deg C<d$，则在相差一个符号的意义下，它就是第 $j$ 个主子结式系数，对应的等次数多项式对为 $(G,G+C)$。即使 $C=0$ 或 $\deg C<j$，这一约定仍然适用。在次数为 $j$ 的子结式矩阵中，消去最高的 $d-j$ 个位置，所用的 $G$ 的各移位提供单位三角主元。余下各列包含从 $j$ 次至 $d-1$ 次的系数，这些系数来自 $C$ 的各移位约化后的结果。所得子式恰为沿 $P_j$ 的最后 $j$ 列展开后留下的子式。我们将每个方程限定为如下形式
+\[
+ P_j\left(\sum_{i=1}^m u_iF_i\right)=0,\qquad u\in K^m.
+\]
+对每个方程分别选取 $j$ 和 $u$。选择时甚至可以使用 $G$ 的有序根列，但必须在看到任何一行之前完成。提取系数、将输出求和、使用关于 $X$ 的多项式权以及自适应检验均超出此模型的范围。
+
+\begin{proposition}\label{pr:scalar} 设 $m,s\ge2$，$N=k+s-1\le d$，$b_1\ge k+1$ 且 $b_2\ge N$。任何这样的方程组都至少需要
+\[
+ m(k-1)+(m-1)s+1=k+(m-1)N=Q+\max(0,N-b_1)
+\]
+个方程。
+\end{proposition}
+
+对最后一个指标，需要选取一组方向，使其与某个受限线性型族中每个乘积的非零点集相交。下面使用的线性消元与相对权的信息集论证\cite[定理 4，式~(23)--(24)]{luo} 以及文献\cite[引理 5 和断言 6]{bms} 中的基选取方法有关。后者研究乘法重构。这里仅检验是否为零。插值步骤解释了为什么即使有一行在取商后次数至多为一，仍能得到完整的障碍。
+
+\begin{proof}记 $h=\gd(G,C)$。由列判据，$P_j(C)=0$ 对所有 $j<h$ 成立，且 $P_h(C)\ne0$ 在 $h<d$ 时成立。另外，$P_j(C)=0$ 在 $\deg C<j$ 时也成立，因为此时各列的代表元次数至多为 $d-2$。对 $j\ge k$，有效方程必须满足 $u_i=0$，其中下标遍及所有满足 $b_i>j$ 的行。否则只在违反此条件的那一行放入一个次数为 $j$ 且整除 $G$ 的多项式。由此可知，这些方程恒为零。
+
+对每个 $0\le j<k-1$，令 $F_i=c_iH$，其中次数为 $j$ 的首一多项式 $H$ 是 $G$ 的一个固定因子。每个 $c\ne0$ 都给出 $\delta=j$。只有指标 $j$ 能检测出这一情形，相应的方程检验 $u\cdot c=0$。每个这样的指标至少需要 $m$ 个方程。
+
+对指标 $k-1$，为每个不同的根预留一个副本，再选取一个次数为 $(k-1)$ 的首一因子 $H$，其根从剩余的 $d-s$ 个副本中选出。令 $p=m-1$。假设在该指标处至多有 $ps$ 次采样。我们构造
+\[
+ (F_1,\ldots,F_m)=H(L,B_1,\ldots,B_p),\qquad
+ \deg L\le1,\quad \deg B_i\le s-1.
+\]
+事实上，$\deg(HL)\le k<b_1$ 且 $\deg(HB_i)\le k+s-2<b_2$。将一个样本的向量写成 $(a,v)\in K\times K^p$。每次取出一组 $p$ 个样本，使其投影 $v$ 构成一组基，反复进行直至剩余投影的秩小于 $p$。给每组分配一个不同的根。若仍有样本剩余，则至多取出了 $s-1$ 组基。将所有剩余样本分配给一个尚未使用的根 $r$，并令 $L=X-r$。若无剩余样本，则令 $L=1$。
+
+在分配给每组基的根 $x$ 处，针对分配到该根的样本求解 $v\cdot B(x)=-aL(x)$。若用到了 $r$，则选取与所有剩余投影正交的非零向量 $B(r)$。在未使用的根处任意指定 $B$ 的值，再逐分量插值。向量 $(L,B)$ 在 $G/H$ 的每个根处均非零，故 $\delta=k-1$。然而，指标 $k-1$ 处的每个采样组合在分配给它的根处都多出一个因子，而所有较低指标对应的式子自动为零。由此矛盾可知，最后一个指标至少需要 $ps+1$ 次采样。 \end{proof}
+
+\hd{障碍的适用范围} 用一个一次多项式就能处理取出各组基之后剩余的全部投影。当 $b_1=k+1$ 时，与 $Q$ 的差为 $s-2$。附录~\ref{sec:strong} 对特定的 $G$ 给出更强的界。
+
+\hd{带参数的子结式} Ierardi 和 Kozen \cite[引理 20.2 及算法 20.3--20.4]{ik} 将 $C_z=\sum_i z^{i-1}F_i$ 与一个指定的多项式配对使用，这里指定的是 $G$。$P_j(C_z)$ 关于参数的次数至多为 $(m-1)(d-j)$。因此，对 $0\le j<k$，完全展开共需 $k+(m-1)\sum_{j<k}(d-j)$ 个系数槽。当 $k=1$、$s=d$ 且各行均为满长时，此数为 $Q$。
+
+也可令 $H=\gcd(G,F_1,\ldots,F_m)$。在 $G/H$ 的每个不同根处，至少有一个 $F_i/H$ 不为零。至多有 $m-1$ 个 $z$ 值使 $C_z/H$ 在该根处为零。因此，在 $(m-1)s+1$ 个互异的采样值中，至少有一个能给出实际的最大公因子次数。由列判据，只需在每个采样点检验全部 $k$ 个指标。采样点的选择可依赖于域。当 $k=1$ 时，这就是 Do\u{g}an 等人\cite[定理 1.8 的证明，式~(4.1)]{dtz}的采样论证。他们在特征零的情形下，使用 $(m-1)d+1$ 个方向检验 $m+1$ 个同次的非零二元齐次式。在他们的鸽巢原理论证中，最后一个齐次式只需计入其不同的根。这里 $G$ 至多贡献 $s$ 个不同根，同一论证在任意特征下都允许有零行。推论~\ref{cor:exact} 给出了这一公共根判定上界能够达到的条件。回到较高阈值的例子 $(d,k,s)=(5,2,3)$ 和 $b=(3,5,5)$，可得 20 个系数槽和 14 个采样槽。
+
+\begin{corollary}\label{cor:exact}
+设 $k=1$、$s,m\ge2$、$b_1\ge2$ 且 $b_2\ge s$。对任意固定的 $G$，若其恰有 $s$ 个不同根，则标量检验的最少个数为 $(m-1)s+1$。它比不加限制时的最少个数多 $\max(0,s-b_1)$。
+\end{corollary}
+\begin{proof}
+命题~\ref{pr:scalar} 给出下界。前述采样构造只需用到 $P_0$。由于所用的域是无限域，所需的互异参数总是存在。
+\end{proof}
+
+\hd{三个方程与数目随行长增长的标量检验}
+取 $m=2$、$d=s\ge2$ 和 $(b_1,b_2)=(2,s)$。令 $F_1=a+bX$，将 $G,F_2$ 分别齐次化至 $s,s-1$ 次，所得齐次式的变元为 $(X,Z)$。只需三个具有分行齐次性的方程，其左端分别为
+\[
+  \widehat G(-a,b),\qquad \widehat F_2(-a,b),\qquad
+  \operatorname{Res}(G,F_2).
+\]
+若 $b\ne0$，前两个方程检验 $-a/b$ 是否为公共根，且蕴含第三个方程。若 $b=0\ne a$，由首一性知第一个方程的左端不为零。若 $a=b=0$，只需检验第三个方程。定理~\ref{th:uniform} 表明至少需要三个方程。由推论~\ref{cor:exact}，标量检验需要 $s+1$ 个。因此，即使只有两行，两者之差也没有上界。例如，当 $s=20$ 时，只需三个方程，却需要二十一个标量检验。这一差距源于对方程形式的限制，不能据此得出运行时间的下界。
+
+\section{根合并带来的变化}\label{sec:merge}
+当 $G$ \emph{恰有} $s$ 个不同根时，可以用另一种方法得到上界。这个构造说明了行长和局部行列式各自的作用。设 $b_m>k$。
+
+\hd{固定根与长行} 对每个不同的根 $x$ 取一条坐标轴，记其重数为 $e_x$。在该轴的第 $ma+i$ 个位置放置 $[T^a]F_i(x+T)$，其中 $0\le a<\min(e_x,k)$，$1\le i\le m$。若 $e_x<k$，则在末尾再添一个选项 $(e_x,1)$，其值为 $1$。从每条轴上各取一项相乘，要求 $\alpha=\sum_x a_x<k$。这些选择在正整数格中构成有限下闭集。Morales \cite[定理 1(3) 及命题 3]{mor} 将相应的单项式按对角线分组。最早出现非零项的对角线上恰有一个非零项，因为若有两个不同的非零项，将二者的指标逐坐标取最小值，便会在更早的对角线上得到非零项。代入后这一论证仍然成立，但在独立变量情形下得到的最小性未必保留。
+
+沿用第 4 节的记号 $\delta_x$。若 $\delta_x<k$，则该轴上的首个非零项的阶就是这个数。若 $\delta_x\ge k$，则该轴上没有非零选项。因此，存在非零乘积当且仅当 $\delta<k$。从零开始计数的对角线指标为
+\[
+ W_0=m\alpha+\sum_x(i_x-1)=\alpha+\sum_{j<m}\eta_j,\qquad
+ \eta_j=\alpha+\#\{x:i_x>j\}\quad(1\le j<m).
+\]
+最后一个集合中的每个根都满足 $a_x<e_x$，故 $\eta_j\le\min(d,\alpha+s)\le N$。若 $b_1\ge N$，则直接对各条对角线求和便可得到 $Q$ 个槽。
+
+\hd{短行} 将指标改为 $W'=\alpha+\sum_{j<m}\min(b_j,\eta_j)$，其中 $0\le W'<Q$。当 $\delta<k$ 时，在每条轴上取最早的非零选项，用星号标记其指标。对任一非零乘积，都有
+\[
+ a_x+\mathbf{1}_{i_x>j}\ \ge\ \delta_x+\mathbf{1}_{i_x^*>j}
+\]
+因为阶的增加足以抵消示性函数值的任何减少。因此各个 $\eta_j$ 都不会减小。若 $\alpha>\delta$，则 $W'$ 严格增大。若总阶相同而选择有变，必有某个原标签 $j=i_x^*<m$ 改为更靠后的标签。此时 $\eta_j$ 严格增大，且原选项不可能是末阶唯一的选项。因此 $F_j\ne0$。原先分配到第 $j$ 行之后的每个根至少贡献 $\delta_x+1$，这里计算的是截至第 $j$ 行的前缀最大公因子次数。其余各根至少贡献 $\delta_x$。故 $\eta_j^*\le\gd(G,F_1,\dots,F_j)<b_j$。截断后仍保持严格增加。
+
+\hd{消去显式列出的根} 遍历恰含 $s$ 个非空块的无序划分。每一项先乘以式 (1) 中与该划分对应的跨块因子，再对各项求和。对块 $J$，用 $|J|$ 代替 $e_x$，将普通项替换为 $\prod_{u\in J}[T^a]F_i(x_u+T)$，末尾的常数保持不变。对每个划分及每个权为 $W'$ 的选项组，求和时只计一次。由对称性可得整系数多项式。若恰有 $s$ 个不同根，则只有按根值相等关系得到的划分能够作出非零贡献。将各项的值取幂后，最早出现的非零项仍是唯一的。
+
+若不同根的个数更少，则所有项都为零，即便 $F_1=1$ 也如此。能否保留所有可能的块数，再重新分组？
+
+\hd{阈值两侧的块乘积完全相同}
+对 $(d,k,s)=(5,2,3)$ 和行长 $(3,5,5)$，保留上述构造在块数为一、二、三时的每一项。每个坐标记录求和前包含跨块因子在内的完整乘积，其指标由带编号位置的划分以及阶和标签的选择组成。两个输入均使用相同的行 $(0,0,P)$。令
+\[
+ n=\begin{cases}2&\text{若 }\operatorname{char} K\ne2,\\
+                  3&\text{若 }\operatorname{char} K=2,\end{cases}
+ \qquad P=X^n-1,
+\]
+并取一个 $n$ 次本原单位根 $\zeta$。比较以下两个按位置编号的根列表
+\[
+ (\zeta,\zeta,1,0,0)\qquad\text{与}\qquad (1,1,1,0,0).
+\]
+两者的最大公因子次数分别为二和一，因为各非零位置上的根都是 $P$ 的单根，且 $P(0)\ne0$。
+
+两种情形下，前三个位置都不能选零阶。由于总阶小于二，它们必须同属唯一的一阶块。该块所含位置过多，不能选用单元素块的常数项。由于 $P'(0)=0$，两个零位置都不能加入该块，而这两个位置也不能分开，否则它们的跨块差为零。因此，唯一非零的坐标对应于划分 $123\mid45$、阶 $(1,0)$ 和标签 $(3,3)$。计入与两个零位置的差因子后，每个非零位置上的根 $u$ 贡献 $u^4P'(u)=n u^3$。由于 $P(0)^2=1$ 且 $\zeta^6=1$，两个输入在该坐标上的值均为 $n^3$。
+
+因此，即便允许任取该向量与各行的函数，也无法判定是否达到阈值。这个例子改变了 $G$，因而没有排除将 $G$ 的系数或其实际不同根数作为额外数据的做法。第~3 节的局部行列式能够区分这两个输入。就第一个块而言，相应多项式与 $P$ 的最大公因子次数在左侧为二，在右侧为一。
+
+\section{分行齐次性的代价}
+经典结式方程组中已有分行齐次性 \cite[\S15]{vdw}。当 $k=1$ 时，我们考察必须有多少个方程恰好涉及某个给定的行集。下界允许每个方程有各自的多重次数。
+\hd{定理 2 中的必要性} 现设 $k=1$。固定 $G$，设它恰有 $s$ 个不同根。每个具有分行齐次性的非零方程都有唯一的支撑，即次数为正的那些行。固定集合 $S$，设其大小为 $a\le t_S$，令 $t=t_S$、$r=t-a$，并选取互异的私有根 $p_i$，它们均为 $G$ 的根，下标遍历 $i\in S$。将集合外的各行置零，并取
+\[
+ F_i=H_i\prod_{j\in S\setminus\{i\}}(X-p_j),\qquad \deg H_i\le r.
+\]
+凡涉及集合外某一行的方程，其左端都为零。凡未涉及某行 $i\in S$ 的方程，其左端也为零，因为将该行置零不改变方程左端的值，却使 $p_i$ 成为公共根。略去特化后恒为零的方程，余下的方程的支撑都恰为 $S$。这里使用零行至关重要。
+
+在各 $H_i$ 的自由系数空间中，目标集合是下列超平面与子空间之并。超平面由 $H_i(p_i)=0$ 给出，子空间 $B_q$ 则由条件 $H_i(q)=0$ 给出，这些条件须对所有 $i\in S$ 成立，其中 $q$ 遍历非私有根。若 $r=0$，令所有 $H_i=1$ 即知至少需要一个方程。否则，选取由 $r$ 个非私有根组成的集合 $T$。由插值知，它们所对应的子空间之交的余维数为 $ar$。令 $H_i=\prod_{q\in T}(X-q)$，其中 $i$ 遍历所选各行。所得的点属于该交集，且不属于其余任何一个子空间。由于所选的各个求值块相互独立，因而两两不可比，故严格上区间就是 $T$ 上布尔格中由非空真子集构成的部分。根据第 2 节，在这一支撑上至少需要
+\[
+ ar-(r-2)-1=1+(a-1)(t-a)
+\]
+个方程，其中也包括 $r=1$ 的情形。求和得到 $M$。即使只要求每个方程的所有单项式涉及同一个行集，上述证明也仍然成立。可参见文献 \cite[命题 2.2]{kat} 中二项式理想的支撑判据及其在文献 \cite[定理 3.4]{kat} 中对连通图的应用。这里，私有根还使得同一支撑内也可能需要多个方程。
+
+\hd{固定纤维上的比较} 固定多项式 $G$，设其恰有 $s$ 个不同根。可对文献 \cite[例 1.3]{kty} 证明中的对角线求和法作如下调整。将每个不同的根分配给一行。把分配所用的行组成的像集 $S$ 按行号排序，赋予各行相应的秩。当且仅当秩为 1 的行分得至少 $s-t_S+1$ 个根时，保留该分配。若分配所对应的各个求值还都不为零，就得到一个非零项。没有公共根时，对每个根都选取首个在该根处取值非零的行，所得分配满足上述条件，因为首个被用到的行在这些根中有不到 $t_S$ 个不同的零点。将分配给第 $i$ 行的各个求值均取 $\operatorname{lcm}(1,\ldots,d)/n_i$ 次幂，其中 $n_i$ 为分配给该行的根数。先按支撑分组，再按各根所分配到的行在该支撑内的秩之和分组。为每个秩预留一个位置，并为秩 1 额外预留 $s-t_S$ 个位置。于是 $|S|\le t_S$，且秩和至多可取 $1+(|S|-1)(t_S-|S|)$ 个整数值。若同一组内有两个不同的分配均给出非零项，则将二者逐点取最小值，便会得到一个仍给出非零项的分配，其支撑更小或秩和更小。首个被用到的行仍会被用到，且分得的根数不会减少。因此，依次按支撑大小、支撑和秩和排序后，首个有非零项的组中恰有一个非零项。由此得到定理 2 在固定纤维上的上界。第 8 节将避免把不同的根作为输入。
+
+\section{达到分行齐次条件下的各项下界}
+若无公共零点，则可选取按包含关系极小的行集 $S$，使其中各行的非零点集覆盖 $G$ 的全部互异根。每个所选行都有一个私有根，即所选行中仅该行在此根处非零。这些根互异，故 $a=|S|\le s$。每个所选行均非零，且在其余 $a-1$ 个私有根处为零，故 $a\le t_S$。对每个可能的 $S$，只需使相应方程在有公共根时全部为零，而在 $S$ 构成上述极小覆盖时至少有一式非零。
+
+预先纳入所有合格的 $S$。在每个 $S$ 内按行长递增重新编号，等长时按原下标排序。令 $t=t_S$，$\ell=\operatorname{lcm}(1,\ldots,d)$。单元素集用 $\operatorname{Res}(G,F_1)$。当 $a\ge2$ 时，分以下两种情形构造。
+
+\hd{最短行长 $b_1\le s$}将 $F_i$ 齐次化到 $b_i-1$ 次，将 $G$ 齐次化到 $d$ 次，所得关于 $(X,Z)$ 的齐次式均加帽表示。令 $D=d\ell$。对满足 $n_2,\ldots,n_a>0$、$n_0\ge0$ 且总和为 $t-1$ 的每组整数，取下式中 $u_0^{n_0}\prod_{i=2}^a u_i^{n_i}$ 的系数
+\[
+ \operatorname{Res}_{t-1,D}\left(\widehat F_1,\,
+ u_0\widehat G^\ell+\sum_{i=2}^a u_i Z^{D-(b_i-1)\ell/n_i}\widehat F_i^{\ell/n_i}\right).
+\]
+对每组整数，分别构造第二个输入。由 Sylvester 行列式，每个系数对各行的次数为 $(D,\ell,\ldots,\ell)$。若首行为零，则所得系数为零。否则令 $e=\deg F_1$，以 $c$ 表示其首项系数，以 $V$ 表示第二个齐次式。由 $V(1,0)=u_0$，根据 Janson \cite[定理 1.13(ii) 式 (1.12) 及定理 1.10(i) 式 (1.4)]{jan}，结式等于 $(-1)^{(t-1-e)D}u_0^{t-1-e}c^D\prod_{F_1(x)=0}V(x,1)$，其中根按重数计。这里先在关于 $u_i$ 的有理函数域上计算，此时 $V(X,1)$ 的次数为 $D$，恒等式对各项系数均成立。由于 $G$ 首一且补入的各个幂次均为正，无穷远处只有标签 0 可用。
+
+有公共根时结式为零。对极小覆盖，每个位置在序列 $2,\ldots,a,0$ 中都有可取非零值的标签，可用性与所选整数组无关。每个位置取最早可用的标签。对每个 $i\ge2$，第 $i$ 行的私有根是 $F_1$ 与 $G$ 的公共根，在该处只有标签 $i$ 可用。因此上述选择给出合格的整数组，其中 $n_i>0$ 对所有 $i\ge2$ 成立。令 $\beta_j=n_2+\cdots+n_{j+1}$，其中 $1\le j<a$。把 $\sum_j\beta_j$ 相同的系数相加。由 $j\le\beta_j\le t-a+j$，至多得到 $1+(a-1)(t-a)$ 个和。在每个位置，只要某个前缀中有可用标签，它便包含最早可用的标签。因此上述分配使所有前缀的计数同时达到最大值。若计数之和取等，每个位置都必须取最早可用的标签。故即使有重根，指标最大的非零组中也恰有一个非零展开项。
+
+\hd{所有行长均超过 $s$}采用第 3 节的分块，不设前缀，以前 $a-1$ 行为 A 类标签，末行为 B 类标签。要求所有标签都用到，块数总计不超过 $s$。保留差的平方因子。若标签 $i$ 按重数计占据 $n_i$ 个位置，则把每个求值 $F_i(x)$ 换成 $F_i(x)^{\ell/n_i}$。各行次数均为 $\ell$。这里各块的末指标均为零，故由模首一多项式的乘法映射的行列式可知，修改前的行列式即为各求值的乘积。事实上，在因子 $(X-x)^e$ 上，以 $X-x$ 的各次幂为基，乘法矩阵为三角矩阵，对角元 $F_i(x)$ 重复 $e$ 次。以 $\beta_j$ 表示标签不超过 $j<a$ 的块数。仍有 $j\le\beta_j\le s-a+j$。按 $\sum_j\beta_j$ 分组求和，再如第 3 节那样利用对称性下降到系数环。有公共根时每项均为零。对极小覆盖，将每个互异根分给最早在该根处非零的行。每个取 A 类标签的根与其全部副本单独成块，其余各根合入 B 块。每个标签都在相应的私有根处用到。在任一非零项中，$\beta_j$ 不超过分给前 $j$ 行的互异根数，后者又不超过这些行覆盖的互异根数 $c_j$。选最早可用标签时，所有 $\beta_j=c_j$ 同时成立。若总和取等，则对每个 $j$，两步不等式均取等。因此每个 A 块只含一种根，各根均取最早可用标签，余块唯一。\mbox{故最高组不相消，上界得证。}
+
+\hd{两种最小值的差异}当 $k=1$ 时，$m$ 个单元素支撑集贡献 $m$，每对 $i<j$ 贡献 $t_i-1$，其中不合格的对贡献零。减去 $Q$ 得
+\[
+ M-Q=\sum_{i<m}(m-i-1)(t_i-1)
+       +\sum_{3\le |S|\le t_S}\bigl[1+(|S|-1)(t_S-|S|)\bigr].
+\]
+第一个和为正当且仅当至少有三个 $t_i$ 不小于二。若符合条件的不足三个，则第二个和为空。若 $b_m=1$，坐标本身已满足总齐次性。定理 2 证毕。
+
+\section{适用范围与后续问题}
+统一的方程数结论无需限制方程对 $G$ 的系数的次数。例如，分行齐次构造用到的幂次涉及从一到 $d$ 的所有整数的最小公倍数。保持方程数最少时能将次数降到多低，仍待确定。第二个问题是确定 $k>1$ 时分行齐次方程的最少个数。第 7 节的私有根论证利用删去一行便出现公共根这一性质，逐个分离支撑集。对更高的阈值，需使删行后公共根的总重数足够大。即使在标量模型中，附录~\ref{sec:strong} 的五次情形仍有上下界间隙。
+
+\appendix
+\section{五次情形下标量模型的两个更强下界}\label{sec:strong}
+固定 $(d,k,s)=(5,2,3)$ 及行长 $(3,5,5)$。命题~\ref{pr:scalar} 的证明表明，指标零至少需三次检测，指标一至少需七次检测。为加强前一个下界，我们构造使指标一的\emph{所有}检测均为零的行。子结式的缺失与低次逆元的关系是经典结果，见 \cite[引理 20.1 和定理 20.8]{ik}。按本文的行列式约定，所需的推论可直接得到。若 $C$ 模 $G$ 可逆，且其逆元有次数至多为三的多项式代表元，则用该代表元可将 $1$ 表为 $C,XC,X^2C,X^3C$ 模 $G$ 的线性组合。因此 $P_1(C)=0$。若公因子次数至少为二，列判据同样给出这一结论。
+
+\hd{十次采样未必足够}在任意特征下，均存在固定的 $G$，使第 5 节的模型至少需要十一次采样。取下列多项式，其中 $w^2=-2$（当 $2\ne0$ 时）。
+\[
+\begin{array}{c|ccccc}
+ \operatorname{char} K&G&U&V&U^*&V^*\\ \hline
+ \ne2&X^3(X^2-1)&(1-X^2)(1+wX)&wX^3&(1-X^2)(1-wX)&X^3/w\\
+ 2&X^3(X^2+X+1)&1+X^3&X^3&1+X^3&X^3
+\end{array}
+\]
+在表中两种情形下，$U$ 在二次因子的根上为零，且模 $X^3$ 为单位，$V$ 的性质恰好相反。分别对这两个因子取模，得 $UV^*=VU^*=0$ 且 $UU^*+VV^*=1$，两式均在模 $G$ 意义下成立。另有 $\deg(U+V)\le2$。
+
+假设三次指标零的采样配合指标一的检测已经足够。由第 5 节关于指标零的论证，这三个采样向量必须构成一组基。其对偶基中必有两个向量 $c,c'$ 的首坐标同时为零或同时非零。经数乘使两者首坐标相等。取 $(F_1,F_2,F_3)=cU+c'V$，则各行均符合行长限制，且 $\delta=0$。每个指标零的采样向量至少将 $c,c'$ 之一映为零，故每个采样行均模某个完整因子为零。每个标量组合 $\lambda U+\mu V$ 或与 $G$ 有次数至少为二的公因子，或以次数至多为三的 $\lambda^{-1}U^*+\mu^{-1}V^*$ 为模 $G$ 的逆元。后一情形下，末列 $1$ 位于 $P_1$ 的前四列张成的空间中。因此所有 $P_1$ 均为零。指标零至少需要四次检测，指标一至少需要七次检测。我们不主张这一受限模型中的下界可达。
+
+\hd{特征零下的十二式下界}令 $a^2=2/3$，并置
+\[
+ B=1-aX+X^2,\qquad G=X^3B,\qquad T=25-10aX+X^2.
+\]
+$B$ 的判别式为 $-10/3$，且 $B(0)=1$。假设指标零至多有四次采样。将这些采样分成两组，每组至多两个，取分别与两组正交的非零向量 $c,c'\in K^3$。若两者首坐标均非零，则经数乘使之相等。若只有一个非零，必要时交换两组，使 $c'_1=0$。
+
+分别指定输入各行模 $X^3$ 和模 $B$ 的余式如下
+\[
+ cD,\quad c'T,\qquad
+ D=T\text{ 若 }c_1=c'_1,\quad D=B\text{（其余情形）}.
+\]
+取次数小于五的代表元。首行为 $c_1D$，次数至多为二。模 $X^3$ 时，$B,T$ 的逆元分别可用 $B(1+2aX)$ 和 $B(1+7aX/5)/25$ 表示，两者模 $B$ 均为零。模 $B$ 时有 $X^3T=-27a$，故 $-X^3/(27a)$ 表示 $T$ 的逆元，且模 $X^3$ 为零。
+
+因此 $\delta=0$，每个指标零的采样都模某个完整因子为零。每个标量组合或模某个因子为零，或有次数至多为三的逆元，后者可由上述逆元代表元经数乘相加得到。指标一的所有检测仍为零。于是指标零至少需要五次检测，指标一至少需要七次检测。故对此 $G$，受限模型中的最小值位于 $[12,14]$，而不受限制时最少仍为九式。
+
+\section*{形式化验证}
+截至 2026 年 12 月 19 日，Lean~4 已验证列判据给出的界及真实指标处的非零性。在给定互异根及其重数的模型下，Lean 还验证了选择论证与消失判据。该模型允许为每个正得分块标记一个代表根。在权最小的非零项中，每个正得分块只含一种根，该根可重复出现。零得分的余块可含多个互异根。较高权处的和未必与本文的无序求和一致。下降到整系数方程的步骤、下界以及分行齐次性结论均由本文给出纸面证明。
+
+\section*{人工智能工具的使用}
+生成式 AI 工具参与了定理证明的推导、Lean 代码编写及论文撰写。
+
+\smallskip\noindent\small 下列文献中，凡列有 arXiv 版本者，本文引用的结果编号均以该版本为准。
+
+
+\small
+\begin{thebibliography}{99}
+\raggedright\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{am} J. \`Alvarez Montaner, R. Garc\'ia L\'opez and S. Zarzuela Armengou.
+Local cohomology, arrangements of subspaces and monomial ideals.
+\href{https://doi.org/10.1016/S0001-8708(02)00050-6}{Adv. Math. 174 (2003), 35--56}.
+\href{https://arxiv.org/pdf/math/0011181v1}{arXiv:math/0011181v1}.
+
+\bibitem{bar} M. Barile. On ideals generated by monomials and one binomial.
+\href{https://arxiv.org/pdf/math/0510030v1}{arXiv:math/0510030v1}.
+
+\bibitem{bms} M. Bl\"aser, H. Mayer and D. Shringi.
+On the multilinear complexity of associative algebras.
+\href{https://doi.org/10.4230/LIPIcs.STACS.2023.12}{STACS 2023, LIPIcs 254, Article 12}.
+
+\bibitem{dtz} M. L. Do\u{g}an, E. Tsigaridas and Z. Zafeirakopoulos.
+Small resultant systems via linear combinations.
+\href{https://arxiv.org/pdf/2607.29308v1}{arXiv:2607.29308v1} (2026).
+
+\bibitem{ho} C.-J. Ho. Fast parallel GCD algorithms for several polynomials over integral domain.
+\href{https://archive.org/download/fastparallelgcda00hoch/fastparallelgcda00hoch.pdf}{Courant Institute, NYU, Technical Report 352} (1988).
+
+\bibitem{hy} H. Hong and J. Yang. Subresultant of several univariate polynomials.
+\href{https://arxiv.org/pdf/2112.15370v4}{arXiv:2112.15370v4}.
+
+\bibitem{hy2} H. Hong and J. Yang. Computing the greatest common divisor of several parametric univariate polynomials via generalized subresultants.
+\href{https://doi.org/10.1016/j.jsc.2026.102567}{J. Symbolic Comput. 137 (2026), 102567}.
+\href{https://arxiv.org/pdf/2401.00408v2}{arXiv:2401.00408v2}.
+
+\bibitem{ik} D. Ierardi and D. Kozen.
+\href{https://www.cs.cornell.edu/~kozen/Papers/resultant.pdf}{Parallel resultant computation}. Author version, Chapter 20.
+
+\bibitem{jan} S. Janson.
+\href{https://people.kth.se/~jockum/Janson_Diskriminanter.pdf}{Resultant and discriminant of polynomials}. Notes, revised 2010.
+
+\bibitem{kak} K. Kaki\'e. The resultant of several homogeneous polynomials in two indeterminates.
+\href{https://doi.org/10.1090/S0002-9939-1976-0387256-5}{Proc. Amer. Math. Soc. 54 (1976), 1--7}.
+
+\bibitem{kat} A. Katsabekis. Arithmetical rank of binomial ideals.
+Arch. Math. 109 (2017), 323--334.
+\href{https://arxiv.org/pdf/1609.03710v4}{arXiv:1609.03710v4}.
+
+\bibitem{kty} K. Kimura, N. Terai and K.-i. Yoshida.
+Schmitt--Vogel type lemma for reductions. \href{https://doi.org/10.1007/s00013-011-0256-z}{Arch. Math. 96 (2011), 535--545}.
+\href{https://arxiv.org/pdf/0912.1399v1}{arXiv:0912.1399v1}.
+
+\bibitem{ks} M. Kontsevich and Y. Soibelman. Cohomological Hall algebra, exponential Hodge structures and motivic Donaldson--Thomas invariants.
+\href{https://doi.org/10.4310/CNTP.2011.v5.n2.a1}{Commun. Number Theory Phys. 5 (2011), 231--352}.
+\href{https://arxiv.org/pdf/1006.2706v2}{arXiv:1006.2706v2}.
+
+\bibitem{luo} Y. Luo, C. Mitrpant, A. J. Han Vinck and K. Chen.
+Some new characters on the wire-tap channel of type II.
+\href{https://doi.org/10.1109/TIT.2004.842763}{IEEE Trans. Inform. Theory 51 (2005), 1222--1229}.
+
+\bibitem{lyu} G. Lyubeznik. Minimal resultant systems.
+\href{https://doi.org/10.1006/jabr.1995.1315}{J. Algebra 177 (1995), 612--616}.
+
+\bibitem{mor} M. Morales. $p$-Ferrer diagram, $p$-linear ideals and arithmetical rank.
+\href{https://arxiv.org/pdf/0811.3366v1}{arXiv:0811.3366v1}.
+
+\bibitem{vdw} B. L. van der Waerden.
+\href{https://neo-classical-physics.info/uploads/3/0/6/5/3065888/van_der_waerden_-_algebraic_geometry.pdf}{Introduction to algebraic geometry}. English translation by D. H. Delphenich.
+
+\bibitem{wy} W. Wang and J. Yang. Subresultants of several univariate polynomials in Newton basis.
+\href{https://doi.org/10.1016/j.jsc.2024.102378}{J. Symbolic Comput. 128 (2025), 102378}.
+\href{https://arxiv.org/pdf/2212.03422v2}{arXiv:2212.03422v2}.
+
+\bibitem{yan} Z. Yan. Minimal resultant systems.
+\href{https://doi.org/10.1006/jabr.1998.7777}{J. Algebra 216 (1999), 105--123}.
+\bibitem{conner} A. Conner, M. Micha{\l}ek, M. Schindler and B. Szendr\H{o}i.
+Polynomial systems admitting a simultaneous solution.
+\href{https://doi.org/10.1016/j.jalgebra.2024.12.015}{J. Algebra 667 (2025), 412--424}.
+\href{https://m-schindler.github.io/pdf/SimultaneousSolution25.pdf}{Author version, January 2024}.
+
+\bibitem{kz} M. Katzman and W. Zhang. The support of local cohomology modules.
+\href{https://doi.org/10.1093/imrn/rnx094}{Int. Math. Res. Not. 2018 (2018), 7137--7155}.
+\href{https://arxiv.org/pdf/1509.01519v3}{arXiv:1509.01519v3}.
+\end{thebibliography}
+\end{document}
