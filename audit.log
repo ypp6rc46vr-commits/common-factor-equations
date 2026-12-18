@@ -1,0 +1,29 @@
+Column119.column_lower {K : Type} [Field K] (H : Polynomial K) (hH : H ≠ 0) (F : ℕ → Polynomial K) (v : ℕ → ℕ) (m : ℕ)
+  (hz : v 0 = H.natDegree) (hm : ∀ i < m, v (i + 1) ≤ v i) (live : Column119.D H hH F v m hz hm ≠ 0) (i : ℕ) :
+  i ≤ m → (Column119.prefGcd H F i).natDegree ≤ v i
+Column119.column_true {K : Type} [Field K] (H : Polynomial K) (hH : H ≠ 0) (F : ℕ → Polynomial K) (v : ℕ → ℕ) (m : ℕ)
+  (hz : v 0 = H.natDegree) (hm : ∀ i < m, v (i + 1) ≤ v i) (eq : ∀ i ≤ m, (Column119.prefGcd H F i).natDegree = v i) :
+  Column119.D H hH F v m hz hm ≠ 0
+Column119.System.selection {K : Type} [Field K] {n t p : ℕ} (P : Column119.System K n t p) :
+  (P.k ≤ P.globalGcd.natDegree → ∀ (u : Common119.Input.Term n t p), ¬P.survives u) ∧
+    (P.globalGcd.natDegree < P.k →
+      ∃ w, P.survives w ∧ ∀ (u : Common119.Input.Term n t p), P.survives u → u = w ∨ P.data.weight w < P.data.weight u)
+Column119.System.test_iff {K : Type} [Field K] {n t p : ℕ} (P : Column119.System K n t p) :
+  (∀ (i : Fin P.bound), P.equation i = 0) ↔ P.k ≤ P.globalGcd.natDegree
+Rep126.unique {K : Type} [Field K] {n t p : ℕ} (P : Column119.System K n t p) (u : P.Candidate) (surv : P.product u ≠ 0)
+  (least : ∀ (v : P.Candidate), P.product v ≠ 0 → P.data.weight ↑u ≤ P.data.weight ↑v) : Rep126.singletons ↑u
+Rep126.trim {K : Type} [Field K] {n t p : ℕ} (P : Column119.System K n t p) (keep : Finset P.Candidate)
+  (ok : ∀ (u : P.Candidate), Rep126.singletons ↑u → u ∈ keep) :
+  (∀ (i : Fin P.bound), (∑ u ∈ keep, if P.data.weight ↑u = ↑i then P.product u else 0) = 0) ↔
+    P.k ≤ P.globalGcd.natDegree
+Rep126.ordered {K : Type} [Field K] {n t p : ℕ} (P : Column119.System K n t p) :
+  (∀ (i : Fin P.bound),
+      (∑ u with ∀ (r j : Fin n), (↑u).g r = j.succ → j ≤ r, if P.data.weight ↑u = ↑i then P.product u else 0) = 0) ↔
+    P.k ≤ P.globalGcd.natDegree
+'Column119.column_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Column119.column_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Column119.System.selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Column119.System.test_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rep126.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rep126.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rep126.ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
